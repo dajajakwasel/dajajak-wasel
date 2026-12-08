@@ -116,7 +116,7 @@ thigh:[-48,0,48].map((x,i)=>`<ellipse cx="${x}" cy="${i===1?4:0}" rx="23" ry="18
 wing:[-48,0,48].map(x=>`<path transform="translate(${x} 0)" d="M-22,-8 Q-2,-24 20,-8 Q8,0 20,14 Q-2,6 -22,10Z" fill="${SK}" stroke="${SKS}" stroke-width="2.5" stroke-linejoin="round"/>`).join('')};
 const snow=(x,y,r)=>`<g transform="translate(${x} ${y})" stroke="#2b6f99" stroke-width="2.5" stroke-linecap="round">${[0,60,120].map(a=>`<line x1="0" y1="${-r}" x2="0" y2="${r}" transform="rotate(${a})"/>`).join('')}</g>`;
 function productArt(prod,state){
-  return `<img src="images/${prod}-${state}.jpg" alt="${pn(prod)} ${sn(state)} (${L('صورة تعبيرية','illustrative photo')})" loading="lazy" width="800" height="450">`;
+  return `<img src="${prod}-${state}.jpg" alt="${pn(prod)} ${sn(state)} (${L('صورة تعبيرية','illustrative photo')})" loading="lazy" width="800" height="450">`;
 }
 function labelArt(o){
   const bars=[...o.lot].map((ch,i)=>{const w=1+ch.charCodeAt(0)%3;return `<rect x="${60+i*11}" y="140" width="${w}" height="26" fill="#172B33"/><rect x="${65+i*11}" y="140" width="${1+(i%2)}" height="26" fill="#172B33"/>`}).join('');
@@ -132,7 +132,7 @@ ops:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" 
 rest:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="46" width="52" height="6" rx="3" fill="#123B4A"/><path d="M12 44 A20 20 0 0 1 52 44Z" fill="#1F7A5A"/><circle cx="32" cy="22" r="3.5" fill="#1F7A5A"/><path d="M20 38 A13 13 0 0 1 30 28" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/></svg>`};
 const LOGO=`<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#1F7A5A"/><path d="M7 16 l5 5 l11 -12" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const HOWALT={sup:['مستودع تبريد','Cold storage room'],ops:['فريق تشغيل يراجع الطلبات','Operations team reviewing orders'],rest:['مطبخ مطعم','Restaurant kitchen']};
-function paintStatic(){$('logo').innerHTML=LOGO;document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=`<img src="images/how-${e.dataset.art}.jpg" alt="${L(...HOWALT[e.dataset.art])}" loading="lazy" width="800" height="450">`);$('h-art').innerHTML=productArt('whole','chilled')}
+function paintStatic(){$('logo').innerHTML=LOGO;document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=`<img src="how-${e.dataset.art}.jpg" alt="${L(...HOWALT[e.dataset.art])}" loading="lazy" width="800" height="450">`);$('h-art').innerHTML=productArt('whole','chilled')}
 
 /* ============ home ============ */
 function home(){
