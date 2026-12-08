@@ -116,11 +116,7 @@ thigh:[-48,0,48].map((x,i)=>`<ellipse cx="${x}" cy="${i===1?4:0}" rx="23" ry="18
 wing:[-48,0,48].map(x=>`<path transform="translate(${x} 0)" d="M-22,-8 Q-2,-24 20,-8 Q8,0 20,14 Q-2,6 -22,10Z" fill="${SK}" stroke="${SKS}" stroke-width="2.5" stroke-linejoin="round"/>`).join('')};
 const snow=(x,y,r)=>`<g transform="translate(${x} ${y})" stroke="#2b6f99" stroke-width="2.5" stroke-linecap="round">${[0,60,120].map(a=>`<line x1="0" y1="${-r}" x2="0" y2="${r}" transform="rotate(${a})"/>`).join('')}</g>`;
 function productArt(prod,state){
-  const bg=state==='frozen'?'#E3EEF6':'#E3F2EC';
-  const obj=state==='frozen'
-   ?`<polygon points="70,56 100,34 280,34 250,56" fill="#DDBB86"/><polygon points="250,56 280,34 280,138 250,160" fill="#A9844F"/><rect x="70" y="56" width="180" height="104" fill="#C9A16B"/><rect x="96" y="74" width="128" height="68" rx="6" fill="#fff"/><g transform="translate(160 108) scale(.62)">${PIECE[prod]}</g>${snow(212,86,9)}<rect x="70" y="56" width="180" height="6" fill="#000" opacity=".06"/>`
-   :`<rect x="52" y="62" width="216" height="96" rx="16" fill="#123B4A"/><rect x="62" y="70" width="196" height="80" rx="11" fill="#1d5266"/><g transform="translate(160 110)">${PIECE[prod]}</g><path d="M70,74 L150,74 L96,146 L70,146Z" fill="#fff" opacity=".13"/><rect x="200" y="54" width="62" height="22" rx="4" fill="#fff"/><rect x="206" y="60" width="50" height="3" fill="#123B4A"/><rect x="206" y="67" width="34" height="3" fill="#123B4A" opacity=".5"/>`;
-  return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${pn(prod)} ${sn(state)}"><rect width="320" height="180" fill="${bg}"/><ellipse cx="164" cy="164" rx="122" ry="9" fill="#000" opacity=".08"/>${obj}</svg>`;
+  return `<img src="images/${prod}-${state}.jpg" alt="${pn(prod)} ${sn(state)} (${L('صورة تعبيرية','illustrative photo')})" loading="lazy" width="800" height="450">`;
 }
 function labelArt(o){
   const bars=[...o.lot].map((ch,i)=>{const w=1+ch.charCodeAt(0)%3;return `<rect x="${60+i*11}" y="140" width="${w}" height="26" fill="#172B33"/><rect x="${65+i*11}" y="140" width="${1+(i%2)}" height="26" fill="#172B33"/>`}).join('');
@@ -135,7 +131,8 @@ sup:`<svg viewBox="0 0 64 64" aria-hidden="true"><polygon points="10,22 20,14 54
 ops:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="10" width="36" height="46" rx="5" fill="#123B4A"/><rect x="19" y="16" width="26" height="35" rx="2" fill="#fff"/><rect x="24" y="6" width="16" height="8" rx="3" fill="#1F7A5A"/><path d="M24 34 l5 5 l11 -12" stroke="#1F7A5A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
 rest:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="46" width="52" height="6" rx="3" fill="#123B4A"/><path d="M12 44 A20 20 0 0 1 52 44Z" fill="#1F7A5A"/><circle cx="32" cy="22" r="3.5" fill="#1F7A5A"/><path d="M20 38 A13 13 0 0 1 30 28" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/></svg>`};
 const LOGO=`<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#1F7A5A"/><path d="M7 16 l5 5 l11 -12" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-function paintStatic(){$('logo').innerHTML=LOGO;document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=ICON[e.dataset.art]);$('h-art').innerHTML=productArt('whole','chilled')}
+const HOWALT={sup:['مستودع تبريد','Cold storage room'],ops:['فريق تشغيل يراجع الطلبات','Operations team reviewing orders'],rest:['مطبخ مطعم','Restaurant kitchen']};
+function paintStatic(){$('logo').innerHTML=LOGO;document.querySelectorAll('[data-art]').forEach(e=>e.innerHTML=`<img src="images/how-${e.dataset.art}.jpg" alt="${L(...HOWALT[e.dataset.art])}" loading="lazy" width="800" height="450">`);$('h-art').innerHTML=productArt('whole','chilled')}
 
 /* ============ home ============ */
 function home(){
