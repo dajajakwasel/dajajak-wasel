@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دجاجك واصل</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="دجاجك واصل: نموذج أولي قابل للنقر لمنصة توريد دجاج للمطاعم، عربي من اليمين لليسار مع تبديل للإنجليزية. يغطي الصفحة الرئيسية، كيف تعمل، الكتالوج، مقارنة العروض حسب التشغيلة والصلاحية عند الوصول والتكلفة المسلّمة، تفاصيل العرض، السلة والحجز المؤقت، الطلبات والاعتراض بعد التسليم، لوحة المورد ورفع ملف CSV، لوحة التشغيل، وصفحات الموردين والأسئلة والشروط والخصوصية والتواصل. كل الأرقام بيانات تصميمية.">
+<meta name="claude:search" content="دجاجك واصل: نموذج أولي لمنصة توريد دجاج للمطاعم بالعربية والإنجليزية والأردو. تسجيل المنشآت، مقارنة عروض الموردين في جدول حسب الاسم والوزن والسعر، نموذج طلب وحفظه وتكراره، عروض قرب الانتهاء، لوحة المورد ولوحة التشغيل والعمولات. كل الأرقام بيانات تصميمية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <a href="#main" class="btn p s" id="skip" style="position:absolute;inset-inline-start:-999px;z-index:60" data-en="Skip to content">تخطَّ إلى المحتوى</a>
@@ -17,15 +17,16 @@
 <a class="brand" href="#home"><span id="logo" aria-hidden="true"></span><span data-en="Dajajak Wasel">دجاجك واصل</span></a>
 <button class="hbtn menu-btn" id="menu" aria-expanded="false" aria-controls="nav" data-en="Menu">القائمة</button>
 <nav class="main" id="nav" aria-label="الصفحات">
-<a href="#home" data-en="Home">الرئيسية</a><a href="#how" data-en="How it works">كيف تعمل</a><a href="#catalog" data-en="Catalog">الكتالوج</a><a href="#compare" data-en="Compare offers">قارن العروض</a><a href="#cart"><span data-en="Order">الطلب</span> <span id="cartn"></span></a><a href="#orders" data-en="My orders">طلباتي</a><a href="#suppliers" data-en="Suppliers">الموردون</a>
+<a href="#home" data-en="Home">الرئيسية</a><a href="#how" data-en="How it works">كيف تعمل</a><a href="#catalog" data-en="Catalog">الكتالوج</a><a href="#compare" data-en="Compare offers">قارن العروض</a><a href="#deals" data-en="Near-expiry offers">عروض قرب الانتهاء</a><a href="#cart"><span data-en="Order">الطلب</span> <span id="cartn"></span></a><a href="#orders" data-en="My orders">طلباتي</a><a href="#suppliers" data-en="Suppliers">الموردون</a>
 </nav>
 <div class="roles" role="group" aria-label="الواجهة">
 <a href="#compare" data-role="buyer" data-en="Restaurant">مطعم</a><a href="#supplier-dash" data-role="supplier" data-en="Supplier">مورد</a><a href="#ops" data-role="ops" data-en="Operations">تشغيل</a>
 </div>
-<button class="hbtn" id="lang">English</button>
+<a class="hbtn bell" id="bell" href="#deals"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8"/><path d="M10 21h4"/></svg><b id="belln" hidden></b></a>
+<select class="hbtn" id="lang" aria-label="اللغة / Language / زبان"><option value="ar" lang="ar">العربية</option><option value="en" lang="en">English</option><option value="ur" lang="ur">اردو</option></select>
 </div></header>
 <div class="demo" role="note"><div class="wrap">
-<span><b data-en="Test prototype.">نموذج اختبار.</b> <span data-en="All prices, batches, dates and suppliers are design data only, not offers you can buy.">كل الأسعار والتشغيلات والتواريخ والموردين بيانات تصميمية فقط، وليست عروضاً قابلة للشراء.</span></span>
+<span><b data-en="Test prototype.">نموذج اختبار.</b> <span data-en="Prices, dates and suppliers are not real, and nothing here can be bought.">الأسعار والتواريخ والموردون غير حقيقيين، ولا يوجد شراء فعلي.</span></span>
 <span class="ctl">
 <label for="sim" style="margin:0;font-weight:500" data-en="Test state">حالة الاختبار</label>
 <select id="sim"><option value="ok" data-en="Normal">عادي</option><option value="slow" data-en="Slow network">شبكة بطيئة</option><option value="fail" data-en="Load failure">فشل التحميل</option><option value="empty" data-en="No data">بلا بيانات</option></select>
@@ -40,47 +41,39 @@
 <div class="band"><div class="wrap hero">
 <div>
 <h1 data-en="Compare chicken offers before you order">قارن عروض الدجاج قبل أن تطلب</h1>
-<p style="font-size:18px" data-en="See each offer's batch number, how many days remain before expiry on the day the shipment reaches your kitchen, and the final cost per kilo with free delivery, after fees and VAT.">شوف لكل عرض رقم التشغيلة، وكم يوم يبقى على انتهاء الصلاحية يوم وصول الشحنة لمطبخك، والتكلفة النهائية للكيلو شاملة الرسوم والضريبة. التوصيل مجاني.</p>
+<p style="font-size:18px" data-en="Choose the names and weights you want, and see every supplier's VAT-inclusive price and days to expiry in one table. Delivery is free.">حدّد الأسماء والأوزان التي تريدها، وشوف سعر كل مورد شامل الضريبة وكم باقي على انتهاء الصلاحية في جدول واحد. التوصيل مجاني.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
-<a class="btn p" href="#compare" data-en="Start as a buyer">ابدأ كمشترٍ</a><a class="btn o" href="#supplier-dash" data-en="Join as a supplier">انضم كمورد</a>
+<a class="btn p" href="#register" data-reg="buyer" data-en="Start as a buyer">ابدأ كمشترٍ</a><a class="btn o" href="#register" data-reg="supplier" data-en="Join as a supplier">انضم كمورد</a>
 </div>
 <p style="font-size:14px;color:var(--mute);margin-top:14px" data-en="The platform is an intermediary that shows supplier data as submitted. The verification badge is internal and does not guarantee food safety.">المنصة وسيط يعرض بيانات الموردين كما يقدمونها. شارة التحقق داخلية ولا تعني ضمان سلامة الغذاء.</p>
 </div>
-<div class="label" aria-label="مثال بطاقة تشغيلة"><div class="art" id="h-art"></div>
-<div class="hd"><b data-en="Whole chilled chicken · 1,000 g pack">دجاج كامل مبرد · عبوة 1,000 غ</b><span class="tag t-warn" data-en="Non-commercial example">مثال غير تجاري</span></div>
+<div class="label" aria-label="مثال بطاقة منتج"><div class="art" id="h-art"></div>
+<div class="hd"><b data-en="Whole chilled chicken · 1,000 g">دجاج كامل مبرد · 1,000 جم</b><span class="tag t-warn" data-en="Example">مثال</span></div>
 <dl class="kv">
 <div><dt data-en="Supplier">المورد</dt><dd data-en="Demo supplier (A)">المورد التجريبي (أ)</dd></div>
 <div><dt data-en="Batch no. as on label">رقم التشغيلة كما في الملصق</dt><dd class="ltr" id="h-lot"></dd></div>
-<div><dt data-en="Price">السعر</dt><dd class="num" id="h-price"></dd></div>
-<div><dt data-en="Delivered cost per kg">التكلفة المسلّمة للكيلو</dt><dd class="num" id="h-landed"></dd></div>
+<div><dt data-en="Price per bird incl. VAT">سعر الحبة شامل الضريبة</dt><dd class="num" id="h-price"></dd></div>
+<div><dt data-en="Left to expiry">باقي على الانتهاء</dt><dd id="h-life"></dd></div>
 </dl>
 <div class="ruler" id="h-ruler"></div>
-<p style="font-size:14px;margin:0" id="h-note"></p>
 </div>
 </div></div>
 <div class="band" style="background:var(--surf);border-block:1px solid var(--line)"><div class="wrap">
 <h2 data-en="Three steps">ثلاث خطوات</h2>
 <ol class="steps" style="padding:0;margin:16px 0 0">
-<li><b data-en="Write your request">اكتب طلبك</b><span data-en="Product, chilled or frozen, quantity, delivery day, and the minimum shelf life you accept on receipt.">المنتج، مبرد أو مجمد، الكمية، يوم التسليم، وأقل صلاحية تقبلها عند الاستلام.</span></li>
-<li><b data-en="Compare matching offers">قارن العروض المطابقة</b><span data-en="Ranked by the lowest delivered cost that meets your conditions, with the reason for each rank.">مرتبة حسب أقل تكلفة مسلّمة تحقق شروطك، مع سبب الترتيب لكل عرض.</span></li>
-<li><b data-en="Reserve and get supplier confirmation">احجز واطلب تأكيد المورد</b><span data-en="The hold is temporary until the supplier accepts. Stale offers become a confirmation request.">الحجز مؤقت حتى يقبل المورد. العروض القديمة تتحول إلى طلب تأكيد.</span></li>
+<li><b data-en="Set your conditions">حدّد شروطك</b><span data-en="Product, names, weights, quantity and delivery day.">المنتج والأسماء والأوزان والكمية ويوم التسليم.</span></li>
+<li><b data-en="Compare suppliers in a table">قارن الموردين في جدول</b><span data-en="Name, weight, VAT-inclusive price and days to expiry, side by side.">الاسم والوزن والسعر شامل الضريبة والأيام الباقية، جنباً إلى جنب.</span></li>
+<li><b data-en="Send the order and save it">أرسل الطلب واحفظه</b><span data-en="Choose date, time, payment and recipient. Repeat it later in one press.">اختر التاريخ والساعة والدفع والمستلم، وكرّره لاحقاً بضغطة.</span></li>
 </ol>
 </div></div>
-<div class="band"><div class="wrap why">
-<div>
-<h2 data-en="Why shelf life on arrival, not the expiry date?">لماذا الصلاحية عند الوصول وليس تاريخ الانتهاء؟</h2>
-<p data-en="Two offers with the same expiry date can differ a lot in your kitchen: one arrives tomorrow, the other in three days. What matters is the days left on the day you receive it, because that sets how long you can store and sell before waste.">عرضان بنفس تاريخ الانتهاء قد يختلفان كثيراً في مطبخك: الأول يصل غداً، والثاني بعد ثلاثة أيام. الرقم الذي يهمك هو الأيام المتبقية يوم الاستلام، لأنه يحدد كم يوماً تستطيع التخزين والبيع قبل الهدر.</p>
-<p data-en="The cheapest offer often arrives with the shortest shelf life. Seeing both side by side is the point.">والأرخص سعراً كثيراً ما يصل بأقصر صلاحية. رؤية الرقمين جنباً إلى جنب هي الفكرة كلها.</p>
-</div>
-<div class="card">
-<h3 data-en="Example: three offers, delivery in two days">مثال: ثلاثة عروض والتسليم بعد يومين</h3>
-<div class="cmp2" id="h-cmp"></div>
-<p style="font-size:13px;color:var(--mute);margin:10px 0 0" data-en="Bar length is days left on arrival. Design data. Green meets a 5-day minimum, amber does not.">طول الشريط = الأيام المتبقية عند الوصول. بيانات تصميمية. الأخضر يحقق شرط 5 أيام، والكهرماني لا يحققه.</p>
-</div>
+<div class="band"><div class="wrap">
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline"><h2 data-en="Near-expiry offers">عروض قرب الانتهاء</h2><a href="#deals" data-en="All offers">كل العروض</a></div>
+<p data-en="Reduced prices from suppliers on products close to expiry. Each offer disappears when its time ends.">أسعار مخفضة من الموردين على منتجات قاربت على الانتهاء. يختفي كل عرض عند انتهاء وقته.</p>
+<div id="h-deals"></div>
 </div></div>
 <div class="wrap"><div class="iv"><h3>ما نختبره في هذه الصفحة</h3><ol>
 <li>هل يفهم صاحب المطعم الوعد خلال 10 ثوانٍ دون شرح؟ اطلب منه أن يعيد صياغته بكلماته.</li>
-<li>هل «الصلاحية عند الوصول» مشكلة حقيقية عنده؟ متى آخر مرة رفض شحنة أو رمى دجاجاً بسبب قصر الصلاحية؟ كم كلّفه ذلك؟</li>
+<li>هل يشتري فعلاً منتجاً باقي على انتهائه يومان إذا كان السعر أقل؟ كم نسبة الخصم التي تقنعه؟</li>
 <li>من يشتري الدجاج عندكم فعلياً، وكيف يقارن اليوم (واتساب، اتصال، مندوب)؟ كم مورد يتعامل معه؟</li>
 <li>هل «المنصة وسيط فقط» تطمئنه أم تقلقه؟ من يتوقع أن يتحمل المسؤولية عند المشكلة؟</li>
 </ol></div></div>
@@ -92,21 +85,50 @@
 <h1 data-en="How it works">كيف تعمل المنصة</h1>
 <p data-en="Three parties, each with a clear role. The platform does not own stock or a delivery fleet at this stage.">ثلاثة أطراف، لكل منها دور واضح. المنصة لا تملك مخزوناً ولا أسطول توصيل في هذه المرحلة.</p>
 <div class="flow" style="margin-top:20px">
-<div class="card"><div class="ico" data-art="sup"></div><h3 data-en="Supplier">المورد</h3><p style="margin:0" data-en="Lists batches with dates, quantity and price, and accepts or adjusts orders.">يعرض التشغيلات بتواريخها وكمياتها وأسعارها، ويقبل الطلبات أو يعدّلها.</p></div>
+<div class="card"><div class="ico" data-art="sup"></div><h3 data-en="Supplier">المورد</h3><p style="margin:0" data-en="Lists products with dates, quantity and price, delivers, and issues the invoice for the goods.">يعرض منتجاته بتواريخها وكمياتها وأسعارها، ويوصّل الطلب، ويصدر فاتورة المنتج.</p></div>
 <div class="arr" aria-hidden="true">←</div>
-<div class="card" style="border-color:var(--navy)"><div class="ico" data-art="ops"></div><h3 data-en="Platform operations">فريق تشغيل المنصة</h3><p style="margin:0" data-en="Reviews documents and labels, flags stale data, and handles disputes.">يراجع المستندات والملصقات، وينبّه على البيانات القديمة، ويتابع الاعتراضات.</p></div>
+<div class="card" style="border-color:var(--navy)"><div class="ico" data-art="ops"></div><h3 data-en="Platform operations">فريق تشغيل المنصة</h3><p style="margin:0" data-en="Approves accounts, flags stale data, handles disputes, and invoices only its commission.">يعتمد الحسابات، وينبّه على البيانات القديمة، ويتابع الاعتراضات، ويفوتر عمولة المنصة فقط.</p></div>
 <div class="arr" aria-hidden="true">←</div>
-<div class="card"><div class="ico" data-art="rest"></div><h3 data-en="Restaurant">المطعم</h3><p style="margin:0" data-en="Compares offers against its conditions, reserves, receives, and accepts or disputes.">يقارن العروض بشروطه، يحجز، يستلم، ثم يقبل أو يعترض.</p></div>
+<div class="card"><div class="ico" data-art="rest"></div><h3 data-en="Restaurant">المطعم</h3><p style="margin:0" data-en="Compares offers, sends the order, pays the supplier directly, then accepts or disputes on receipt.">يقارن العروض، ويرسل الطلب، ويدفع للمورد مباشرة، ثم يقبل أو يعترض عند الاستلام.</p></div>
 </div>
-<div class="three sec">
+<div class="three sec ar-only">
 <div class="card"><h2 style="font-size:20px" data-en="Restaurant path">مسار المطعم</h2><ol style="padding-inline-start:20px;margin:0">
-<li>تسجيل المنشأة والتحقق منها ومن دور المستخدم.</li><li>كتابة طلب قصير أو تصفح الكتالوج.</li><li>تحديد الحالة والكمية والمدينة ويوم التسليم وأقل صلاحية.</li><li>مقارنة العروض مع سبب ترتيب كل عرض.</li><li>فتح التفاصيل: التشغيلة والملصق وسجل التحديث.</li><li>حجز مؤقت ثم انتظار قبول المورد أو تعديله.</li><li>متابعة الشحنة، ثم قبول كامل أو جزئي أو اعتراض.</li><li>إعادة الطلب أو حفظ المورد المفضل.</li></ol></div>
+<li>تسجيل المنشأة واعتماد الإدارة.</li><li>تحديد المنتج والأسماء والأوزان والكمية.</li><li>مقارنة الموردين في جدول.</li><li>تعبئة الطلب: الصلاحية والكمية والتاريخ والساعة والدفع والمستلم.</li><li>انتظار قبول المورد أو تعديله.</li><li>الدفع للمورد مباشرة، وعمولة المنصة بفاتورة مستقلة.</li><li>الاستلام: قبول كامل أو جزئي أو اعتراض.</li><li>حفظ الطلب وتكراره.</li></ol></div>
 <div class="card"><h2 style="font-size:20px" data-en="Supplier path">مسار المورد</h2><ol style="padding-inline-start:20px;margin:0">
-<li>إنشاء حساب المؤسسة والمواقع والمستخدمين.</li><li>رفع مستندات المنشأة والمنتج والملصق للمراجعة البشرية.</li><li>إنشاء الصنف والعبوة والتشغيلة.</li><li>إدخال الإنتاج والانتهاء والكمية والسعر والحد الأدنى.</li><li>أو رفع ملف CSV بالقالب الثابت مع معاينة الأخطاء.</li><li>تحديث البيانات قبل أن تصبح قديمة.</li><li>قبول الطلبات أو تعديلها وتأكيد التسليم.</li></ol></div>
+<li>تسجيل المنشأة واعتماد الإدارة.</li><li>إضافة المنتجات يدوياً أو بملف CSV.</li><li>صورة الملصق اختيارية.</li><li>عمل عروض على ما قارب الانتهاء.</li><li>قبول الطلبات أو تعديلها.</li><li>التوصيل وإصدار فاتورة المنتج للمطعم.</li><li>دفع عمولة المنصة بفاتورة مستقلة.</li></ol></div>
 <div class="card"><h2 style="font-size:20px" data-en="Operations role">دور فريق التشغيل</h2><ul style="padding-inline-start:20px;margin:0">
-<li>اعتماد الموردين والمنتجات والتشغيلات.</li><li>متابعة العروض القديمة وفروق المخزون.</li><li>مراقبة الحجوزات المعلقة ومهلها.</li><li>عزل التشغيلات محل الاعتراض ومراجعتها.</li><li>متابعة المستندات المنتهية وقراءات الحرارة.</li><li>سجل تدقيق لا يستطيع المستخدم التجاري تعديله.</li></ul></div>
+<li>اعتماد حسابات المشترين والموردين.</li><li>تحديد العمولة العامة أو نسبة خاصة لحساب.</li><li>متابعة العروض القديمة وفروق المخزون.</li><li>مراقبة الحجوزات المعلقة ومهلها.</li><li>عزل التشغيلات محل الاعتراض ومراجعتها.</li><li>متابعة المستندات المنتهية وقراءات الحرارة.</li><li>سجل تدقيق لا يستطيع المستخدم التجاري تعديله.</li></ul></div>
 </div>
 <div class="note n-warn sec" data-en="What the platform does not do: it does not guarantee food safety, does not certify compliance, and does not set legal temperature thresholds. These are governed by contracts, the specification and a food-safety specialist.">ما لا تفعله المنصة: لا تضمن سلامة الغذاء، ولا تمنح شهادة امتثال، ولا تضع عتبات حرارة نظامية. هذه تحكمها العقود والمواصفة ومختص سلامة الغذاء.</div>
+</div></div></section>
+
+<!-- DEALS -->
+<section class="view" id="v-deals"><div class="band"><div class="wrap">
+<h1 data-en="Near-expiry offers">عروض قرب الانتهاء</h1>
+<p data-en="No commission on the buyer for these offers. Check the days left before you order.">لا عمولة على المشتري في هذه العروض. انتبه لعدد الأيام الباقية قبل الطلب.</p>
+<div id="d-list" aria-live="off" style="margin-top:16px"></div>
+</div></div></section>
+
+<!-- REGISTER -->
+<section class="view" id="v-register"><div class="band"><div class="wrap" style="max-width:860px">
+<h1 data-en="Register your business">تسجيل المنشأة</h1>
+<div class="note n-warn" data-en="Test form: do not enter real details. Nothing is sent or stored.">نموذج تجريبي: لا تكتب بيانات حقيقية. لا يُرسل شيء ولا يُحفظ.</div>
+<div id="r-out" aria-live="polite"></div>
+<form class="card" id="regf" novalidate>
+<div class="seg" role="group" aria-label="نوع الحساب" id="r-type" style="max-width:360px;margin-bottom:16px"><button type="button" data-v="buyer" aria-pressed="true" data-en="Buyer">مشترٍ</button><button type="button" data-v="supplier" aria-pressed="false" data-en="Supplier">مورد</button></div>
+<div class="grid fg">
+<div><label for="r-org" data-en="Business name">اسم المنشأة</label><input id="r-org" maxlength="80" aria-describedby="r-orge"><div class="ferr" id="r-orge" role="alert"></div></div>
+<div><label for="r-city" data-en="City">المدينة</label><select id="r-city"><option>جدة</option><option>مكة</option></select></div>
+<div><label for="r-cr" data-en="Commercial registration no.">رقم السجل التجاري</label><input id="r-cr" inputmode="numeric" maxlength="10" dir="ltr" placeholder="0000000000" aria-describedby="r-cre"><div class="ferr" id="r-cre" role="alert"></div></div>
+<div><label for="r-addr" data-en="Short national address">العنوان الوطني المختصر</label><input id="r-addr" maxlength="8" dir="ltr" placeholder="ABCD1234" aria-describedby="r-addre"><div class="ferr" id="r-addre" role="alert"></div></div>
+<div><label for="r-zk" data-en="Zakat and income certificate no.">رقم شهادة الزكاة والدخل</label><input id="r-zk" maxlength="30" dir="ltr" aria-describedby="r-zke"><div class="ferr" id="r-zke" role="alert"></div></div>
+<div><label for="r-zkd" data-en="Certificate expiry date">تاريخ انتهاء الشهادة</label><input id="r-zkd" type="date" aria-describedby="r-zkde"><div class="ferr" id="r-zkde" role="alert"></div></div>
+<div><label for="r-zf" data-en="Certificate file (optional here)">ملف الشهادة (اختياري هنا)</label><input id="r-zf" type="file" accept=".pdf,image/*" style="padding:8px"></div>
+<div><label for="r-who" data-en="Contact name">اسم المسؤول</label><input id="r-who" maxlength="60" aria-describedby="r-whoe"><div class="ferr" id="r-whoe" role="alert"></div></div>
+<div><label for="r-ph" data-en="Contact mobile">جوال المسؤول</label><input id="r-ph" type="tel" maxlength="10" dir="ltr" placeholder="05XXXXXXXX" aria-describedby="r-phe"><div class="ferr" id="r-phe" role="alert"></div></div>
+</div>
+<button class="btn p" type="submit" style="margin-top:18px" data-en="Send for admin approval">أرسل للاعتماد من الإدارة</button>
+</form>
 </div></div></section>
 
 <!-- CATALOG -->
@@ -117,14 +139,14 @@
 <div><label for="q" data-en="Search">بحث</label><input id="q" type="search" placeholder="مثال: صدور، مجمد، المورد (أ)"></div>
 <div><label for="k-state" data-en="State">الحالة</label><select id="k-state"><option value="" data-en="All">الكل</option><option value="chilled" data-en="Chilled">مبرد</option><option value="frozen" data-en="Frozen">مجمد</option></select></div>
 <div><label for="k-city" data-en="City">المدينة</label><select id="k-city"><option value="" data-en="All">الكل</option><option>جدة</option><option>مكة</option></select></div>
-<div><label for="k-min" data-en="Min. order up to (kg)">حد أدنى لا يتجاوز (كجم)</label><input id="k-min" type="number" min="0" placeholder="1000"></div>
+<div><label for="k-min" data-en="Minimum order up to">حد أدنى لا يتجاوز</label><input id="k-min" type="number" min="0" placeholder="50"></div>
 </div>
 <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:500"><input type="checkbox" id="guest" style="width:22px;min-height:22px"> <span data-en="View as an unregistered visitor (hides prices and quantities)">اعرض كزائر غير مسجّل (يخفي الأسعار والكميات)</span></label>
 </div>
 <div id="cat-out" aria-live="polite"></div>
 <div class="iv"><h3>ما نختبره هنا</h3><ol>
 <li>هل يقبل المطعم أن يسجّل منشأته قبل أن يرى الأسعار؟ وهل يقبل المورد عرض أسعاره لزوار غير مسجلين؟ (قرار مفتوح: مستوى كشف السعر)</li>
-<li>هل هذه الأصناف الأربعة هي ما يشتريه فعلاً؟ ما الناقص؟</li>
+<li>هل هذه الأصناف الخمسة هي ما يشتريه فعلاً؟ ما الناقص؟</li>
 </ol></div>
 </div></div></section>
 
@@ -135,29 +157,30 @@
 <form class="card req" id="req" aria-label="شروط الطلب" novalidate>
 <h3 data-en="Your conditions">شروط طلبك</h3>
 <div class="grid">
-<div class="full"><label for="f-prod" data-en="Product">المنتج</label><select id="f-prod"><option value="whole" data-en="Whole chicken">دجاج كامل</option><option value="breast" data-en="Chicken breast">صدور دجاج</option><option value="thigh" data-en="Chicken thighs">أفخاذ دجاج</option><option value="wing" data-en="Chicken wings">أجنحة دجاج</option></select></div>
+<div class="full"><label for="f-prod" data-en="Product">المنتج</label><select id="f-prod"><option value="whole" data-en="Whole chicken">دجاج كامل</option><option value="breast" data-en="Chicken breast">صدور دجاج</option><option value="thigh" data-en="Chicken thighs">أفخاذ دجاج</option><option value="wing" data-en="Chicken wings">أجنحة دجاج</option><option value="shawarma" data-en="Chicken shawarma">شاورما دجاج</option></select></div>
 <div class="full"><label id="l-state" data-en="State">الحالة</label><div class="seg" role="group" aria-labelledby="l-state" id="f-state"><button type="button" data-v="chilled" aria-pressed="true" data-en="Chilled">مبرد</button><button type="button" data-v="frozen" aria-pressed="false" data-en="Frozen">مجمد</button></div></div>
-<div><label for="f-qty" data-en="Quantity (kg)">الكمية (كجم)</label><input id="f-qty" type="number" inputmode="numeric" min="1" value="300" aria-describedby="e-qty"><div class="ferr" id="e-qty" role="alert"></div></div>
+<div class="full" id="w-box"><span class="lab" id="l-w" data-en="Bird weight (g), pick one or more">وزن الدجاجة (جم)، اختر وزناً أو أكثر</span><div class="chips sm" role="group" aria-labelledby="l-w" id="f-w"></div></div>
+<div class="full"><span class="lab" id="l-b" data-en="Product name, pick one or more">اسم المنتج، اختر اسماً أو أكثر</span><div class="chips sm" role="group" aria-labelledby="l-b" id="f-b"></div></div>
+<div><label for="f-qty" id="l-qty"></label><input id="f-qty" type="number" inputmode="numeric" min="1" step="1" value="100" aria-describedby="e-qty"><div class="ferr" id="e-qty" role="alert"></div></div>
 <div><label for="f-city" data-en="City">المدينة</label><select id="f-city"><option>جدة</option><option>مكة</option></select></div>
-<div><label for="f-date" data-en="Delivery day">يوم التسليم</label><input id="f-date" type="date"></div>
-<div><label for="f-min" data-en="Min. shelf life on arrival (days)">أقل صلاحية عند الوصول (يوم)</label><input id="f-min" type="number" min="0" value="5"></div>
+<div class="full"><label for="f-date" data-en="Delivery day">يوم التسليم</label><input id="f-date" type="date"></div>
+<div><label for="f-min" data-en="Minimum days to expiry">أقل أيام باقية على الانتهاء</label><input id="f-min" type="number" min="0" value="4"></div>
 <div class="full"><label for="f-pay" data-en="Payment">الدفع</label><select id="f-pay"><option value="any" data-en="Any method">أي طريقة</option><option value="credit" data-en="I need credit terms">أحتاج آجل</option></select></div>
 </div>
-<p style="font-size:13px;color:var(--mute);margin:12px 0 0">المدن وقيمة 5 أيام الافتراضية <span class="guess">اقتراحات</span> لم تُحسم بعد.</p>
 </form>
 <div>
 <div class="bar2">
 <span id="c-count" aria-live="polite"></span>
-<label style="display:flex;align-items:center;gap:8px;margin:0"><span data-en="Sort by">ترتيب حسب</span> <select id="f-sort"><option value="landed" data-en="Lowest delivered cost within your conditions">أقل تكلفة مسلّمة ضمن شروطك</option><option value="price" data-en="Nominal price per kg">السعر الاسمي للكيلو</option><option value="shelf" data-en="Longest shelf life on arrival">أطول صلاحية عند الوصول</option><option value="fast" data-en="Fastest delivery">أسرع تسليم</option><option value="fresh" data-en="Most recently updated">أحدث تحديث للبيانات</option></select></label>
+<label style="display:flex;align-items:center;gap:8px;margin:0"><span data-en="Sort by">ترتيب حسب</span> <select id="f-sort"><option value="kg" data-en="Lowest price per kilo">أقل سعر للكيلو</option><option value="price" data-en="Lowest price">أقل سعر</option><option value="shelf" data-en="Longest time to expiry">أطول مدة للانتهاء</option><option value="fast" data-en="Fastest delivery">أسرع تسليم</option><option value="fresh" data-en="Most recently updated">أحدث تحديث للبيانات</option></select></label>
 </div>
-<div id="c-side"></div>
+<div id="c-deals"></div>
 <div id="c-list"></div>
 </div>
 </div>
 <div class="iv"><h3>ما نختبره في هذه الصفحة</h3><ol>
-<li>اطلب منه أن يختار عرضاً دون مساعدة، وراقب: على أي رقم نظر أولاً؟ السعر، الصلاحية، أم التكلفة المسلّمة؟</li>
-<li>هل ترتيب «أقل تكلفة مسلّمة ضمن شروطك» مقنع، أم يريد ترتيباً آخر؟</li>
-<li>كم يوماً كحد أدنى يقبل عند الاستلام للمبرد؟ وللمجمد؟ (القيمتان 5 و60 هنا تخمين)</li>
+<li>اطلب منه أن يختار عرضاً دون مساعدة، وراقب: على أي رقم نظر أولاً؟ السعر، الوزن، الاسم، أم الأيام الباقية؟</li>
+<li>هل يقارن بسعر الحبة أم بسعر الكيلو؟</li>
+<li>كم يوماً باقياً كحد أدنى يقبل للمبرد؟ وللمجمد؟</li>
 <li>ماذا يفعل عندما يرى «يتطلب تأكيداً»؟ هل ينتظر أم ينتقل لعرض آخر؟</li>
 <li>هل يحتاج الآجل شرطاً للشراء؟ وكم يوماً؟</li>
 </ol></div>
@@ -169,18 +192,17 @@
 <div id="o-body"></div>
 <div class="iv"><h3>ما نختبره في هذه الصفحة</h3><ol>
 <li>أي حقل في هذه الصفحة سيتحقق منه فعلاً قبل الطلب؟ وأي حقل لا يهمه؟</li>
-<li>هل صورة الملصق تكفيه ليثق برقم التشغيلة، أم يحتاج شيئاً آخر؟</li>
-<li>هل تفصيل التكلفة واضح؟ هل يقبل رسوم منصة؟ كم؟ (2% هنا تخمين مأخوذ من منافس معلن)</li>
+<li>هل تفصيل التكلفة واضح؟ هل يقبل عمولة المنصة بفاتورة مستقلة عن فاتورة المورد؟</li>
 </ol></div>
 </div></div></section>
 
 <!-- CART -->
 <section class="view" id="v-cart"><div class="band"><div class="wrap">
-<h1 style="font-size:clamp(26px,3.4vw,38px)" data-en="Order (demo)">الطلب التجريبي</h1>
+<h1 style="font-size:clamp(26px,3.4vw,38px)" data-en="Order form">نموذج الطلب</h1>
 <div id="cart-body"></div>
 <div class="iv"><h3>ما نختبره هنا</h3><ol>
 <li>هل يقبل أن الطلب لا يصبح نهائياً إلا بعد قبول المورد؟ كم ساعة يتحمل الانتظار؟ (ساعتان هنا تخمين)</li>
-<li>هل شرط «أرفض الاستلام إذا قلت الصلاحية عن X» مفيد أم سيخيف المورد؟</li>
+<li>هل ينقص النموذج شيء يحتاجه المورد ليوصّل الطلب؟</li>
 <li>ما طريقة الدفع التي يتوقعها في أول طلب من مورد جديد؟</li>
 </ol></div>
 </div></div></section>
@@ -200,13 +222,13 @@
 <section class="view" id="v-supplier-dash"><div class="band"><div class="wrap">
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
 <h1 style="font-size:clamp(26px,3.4vw,38px);margin:0" data-en="Supplier dashboard">لوحة المورد</h1>
-<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label for="as-sup" style="margin:0" data-en="Signed in as">الدخول باسم</label><select id="as-sup" style="width:auto"></select><a class="btn p s" href="#supplier" data-en="Upload a file">رفع ملف</a></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label for="as-sup" style="margin:0" data-en="Signed in as">الدخول باسم</label><select id="as-sup" style="width:auto"></select></div>
 </div>
 <div id="sd-body" style="margin-top:16px"></div>
 <div class="iv"><h3>ما نختبره مع المورد</h3><ol>
 <li>من سيستخدم هذه اللوحة عندكم؟ على الجوال أم الكمبيوتر؟</li>
 <li>كم مرة يومياً يستطيع تحديث الكمية والسعر؟ ماذا يحدث لو لم يحدّث 24 ساعة؟</li>
-<li>هل يقبل كشف رقم التشغيلة وتاريخ الإنتاج قبل البيع؟ وهل يقبل كشف السعر لمنافسيه؟</li>
+<li>هل يقبل كشف السعر لمنافسيه؟ وهل يقبل عمولة 0.5% على عروض قرب الانتهاء؟</li>
 <li>ما الذي يجعله يضيف قناة بيع جديدة: طلبات إضافية، دفع أسرع، تصريف تشغيلات قريبة الانتهاء؟</li>
 <li>كم دقيقة يحتاج ليقبل طلباً؟ هل ساعتان كافيتان؟</li>
 </ol></div>
@@ -215,8 +237,8 @@
 <!-- SUPPLIER UPLOAD -->
 <section class="view" id="v-supplier"><div class="band"><div class="wrap">
 <p style="margin:0 0 8px"><a href="#supplier-dash" data-en="Back to supplier dashboard">العودة إلى لوحة المورد</a></p>
-<h1 style="font-size:clamp(26px,3.4vw,38px)" data-en="Upload batch data">رفع بيانات التشغيلات</h1>
-<p data-en="Upload a CSV with the fixed template. We check each row before publishing: valid rows go live, incomplete rows stay hidden until you fix them. We never estimate a missing date.">ارفع ملف CSV بالقالب الثابت. نراجع كل صف قبل النشر: الصفوف السليمة تُنشر، والصفوف الناقصة تبقى مخفية حتى تصلحها. لا نقدّر أي تاريخ ناقص.</p>
+<h1 style="font-size:clamp(26px,3.4vw,38px)" data-en="Upload products">رفع المنتجات بملف</h1>
+<p data-en="Upload a CSV with the fixed template. We check each row: valid rows are published and the rest are rejected with the reason.">ارفع ملف CSV بالقالب الثابت. نفحص كل صف: السليم يُنشر، والباقي يُرفض مع السبب.</p>
 <div class="dl" style="margin-top:16px">
 <div>
 <div class="drop" id="drop">
@@ -231,7 +253,6 @@
 </div>
 <div class="card">
 <h3 data-en="Template">القالب</h3>
-<p style="font-size:14px">عمود لكل حقل، والتواريخ بصيغة <span class="ltr">YYYY-MM-DD</span>. رقم التشغيلة يُكتب كما يظهر على الملصق.</p>
 <pre id="tpl"></pre>
 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn o s" id="copy" data-en="Copy template">نسخ القالب</button></div>
 <h3 style="margin-top:18px" data-en="What we check in each row">ما نفحصه في كل صف</h3>
@@ -266,21 +287,23 @@
 <!-- FAQ -->
 <section class="view" id="v-faq"><div class="band"><div class="wrap" style="max-width:860px">
 <h1 data-en="Frequently asked questions">الأسئلة الشائعة</h1>
-<p class="lang-note en-only" hidden>The answers below are in Arabic; English copy is pending.</p>
-<details open><summary>ما معنى «الصلاحية المتوقعة عند الوصول»؟</summary><p>هي عدد الأيام بين يوم التسليم المتوقع وتاريخ الانتهاء المطبوع على الملصق. إذا تأخر التسليم يوماً تنقص يوماً. لا نقدّر أي تاريخ غير موجود على الملصق.</p></details>
-<details><summary>ما «التكلفة المسلّمة»؟</summary><p>سعر المنتج للكمية المطلوبة، مضافاً إليه رسوم المنصة وضريبة القيمة المضافة، مقسوماً على الكيلوغرامات. التوصيل مجاني.</p></details>
+<p class="lang-note en-only" hidden data-en="This page is in Arabic only for now.">This page is in Arabic only for now.</p>
+<details open><summary>كيف تُحسب عمولة المنصة؟</summary><p>حسب كمية الطلب: أقل من 100 حبة 1.5%، من 100 إلى 199 حبة 1%، ومن 200 حبة 0.5%. تُطبق على المشتري وعلى المورد، كل طرف بفاتورة مستقلة. <span class="guess">كل طرف يدفع النسبة كاملة، و100 و200 تدخلان في النسبة الأقل، وكل كيلو من القطع والشاورما يُحسب كحبة.</span></p></details>
+<details><summary>لمن أدفع ثمن الدجاج، ومن يصدر فاتورته؟</summary><p>تدفع للمورد مباشرة، والمورد يصدر فاتورة المنتج. المنصة تحصّل عمولتها فقط وتصدر فاتورة بالعمولة.</p></details>
+<details><summary>كيف تعمل عروض قرب الانتهاء؟</summary><p>يخفض المورد سعر منتج قارب على الانتهاء لمدة يحددها، ويختفي العرض تلقائياً بعدها. العمولة عليه 0.5% على المورد فقط.</p></details>
 <details><summary>هل التوصيل مجاني فعلاً؟</summary><p>نعم، لا توجد رسوم توصيل منفصلة. تكلفة النقل يتحملها المورد ضمن سعره.</p></details>
 <details><summary>هل المنصة تبيع الدجاج؟</summary><p>لا. المنصة وسيط يعرض عروض الموردين وينظم الطلب. البيع والتسليم بين المطعم والمورد وفق العقد. <span class="guess">نموذج الوسيط</span> لم يُحسم نهائياً.</p></details>
 <details><summary>ماذا تعني شارة «تحقق داخلي»؟</summary><p>أن فريق التشغيل راجع مستندات المورد المقدمة. لا تعني ترخيصاً أو اعتماداً من جهة رسمية ولا ضمان سلامة الغذاء.</p></details>
 <details><summary>لماذا لا أستطيع حجز بعض العروض؟</summary><p>إذا مرّ على آخر تحديث للكمية والسعر أكثر من <span class="guess">24 ساعة</span>، نخفي الحجز الفوري ونحوّله إلى طلب تأكيد من المورد.</p></details>
 <details><summary>هل الحجز طلب نهائي؟</summary><p>لا. الحجز مؤقت لمدة <span class="guess">ساعتين</span> حتى يقبل المورد أو يعدّل أو يرفض. عند الرفض أو انتهاء المهلة تُعاد الكمية تلقائياً.</p></details>
-<details><summary>ماذا أفعل إذا وصلت الشحنة بمشكلة؟</summary><p>من «طلباتي» اختر قبولاً جزئياً أو اعتراضاً، وسجّل السبب والكمية المتأثرة والحرارة والصور. تُعزل التشغيلة للمراجعة.</p></details>
+<details><summary>ماذا أفعل إذا وصلت الشحنة بمشكلة؟</summary><p>من «طلباتي» اختر قبولاً جزئياً أو اعتراضاً، وسجّل السبب والكمية المتأثرة والحرارة والصور.</p></details>
 <details><summary>هل يوجد دفع آجل؟</summary><p>بعض الموردين يعرضون آجلاً للمنشآت المعتمدة. المنصة لا تموّل الائتمان في هذه المرحلة.</p></details>
 </div></div></section>
 
 <!-- TERMS -->
 <section class="view" id="v-terms"><div class="band"><div class="wrap" style="max-width:860px">
 <h1 data-en="Terms of use (outline)">شروط الاستخدام (مسودة هيكلية)</h1>
+<p class="lang-note en-only" hidden data-en="This page is in Arabic only for now.">This page is in Arabic only for now.</p>
 <div class="note n-warn">مسودة هيكلية لأغراض التصميم فقط. تحتاج صياغة ومراجعة قانونية سعودية قبل أي استخدام، خاصة انطباق نظام التجارة الإلكترونية على تعاملات المنشآت وتوزيع المسؤولية بين الوسيط والبائع والناقل.</div>
 <ol style="padding-inline-start:20px">
 <li><b>هوية مقدم الخدمة:</b> الاسم النظامي، السجل التجاري، وسائل الاتصال.</li>
@@ -299,6 +322,7 @@
 <!-- PRIVACY -->
 <section class="view" id="v-privacy"><div class="band"><div class="wrap" style="max-width:860px">
 <h1 data-en="Privacy policy (outline)">سياسة الخصوصية (مسودة هيكلية)</h1>
+<p class="lang-note en-only" hidden data-en="This page is in Arabic only for now.">This page is in Arabic only for now.</p>
 <div class="note n-warn">مسودة هيكلية. نظام حماية البيانات الشخصية ولائحته التنفيذية يحتاجان خطة قانونية وتقنية معتمدة، وهذه الصفحة لا تعني امتثالاً.</div>
 <ul style="padding-inline-start:20px">
 <li><b>البيانات التي نجمعها:</b> بيانات المنشأة، أسماء المستخدمين وأدوارهم، أرقام التواصل، سجل الطلبات. لا نجمع أكثر مما يلزم للغرض.</li>
@@ -320,7 +344,7 @@
 </div>
 <form class="card" id="cform" novalidate>
 <div class="grid">
-<div><label for="c-type" data-en="Subject">الموضوع</label><select id="c-type"><option>استفسار عام</option><option>شكوى على مورد</option><option>شكوى على المنصة</option><option>طلب انضمام كمورد</option></select></div>
+<div><label for="c-type" data-en="Subject">الموضوع</label><select id="c-type"><option data-en="General question">استفسار عام</option><option data-en="Complaint about a supplier">شكوى على مورد</option><option data-en="Complaint about the platform">شكوى على المنصة</option><option data-en="Request to join as a supplier">طلب انضمام كمورد</option></select></div>
 <div><label for="c-org" data-en="Business name">اسم المنشأة</label><input id="c-org" autocomplete="organization"></div>
 <div><label for="c-phone" data-en="Mobile">الجوال</label><input id="c-phone" type="tel" dir="ltr" placeholder="05XXXXXXXX" aria-describedby="e-phone"><div class="ferr" id="e-phone" role="alert"></div></div>
 <div><label for="c-msg" data-en="Message">الرسالة</label><textarea id="c-msg" rows="4" style="font:inherit;font-size:16px;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surf);color:var(--ink)" aria-describedby="e-msg"></textarea><div class="ferr" id="e-msg" role="alert"></div></div>
@@ -336,6 +360,6 @@
 <p style="margin:0 0 8px" data-en="Photos are illustrative, from Pexels under the Pexels license.">الصور تعبيرية من Pexels وفق ترخيصها المجاني.</p><span data-en="Test interface only. No server, payment or real reservation. SFDA requirements, the e-commerce law and data protection law need specialist review before any launch.">نموذج واجهة للاختبار فقط. لا يوجد خادم أو دفع أو حجز حقيقي. متطلبات الهيئة العامة للغذاء والدواء ونظام التجارة الإلكترونية وحماية البيانات تحتاج مراجعة مختص قبل أي إطلاق.</span>
 </div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

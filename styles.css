@@ -187,3 +187,36 @@ html[lang=en] .guess::after{content:"assumption"}
 
 .art img{display:block;width:100%;height:100%;object-fit:cover}
 .art{background:color-mix(in srgb,var(--mute) 12%,transparent)}
+
+/* round 3: offers table, order form, offers bell, registration */
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lab{font-size:14px;font-weight:600;display:block;margin-bottom:6px}
+.meta{font-size:14px;color:var(--mute)}
+.fg{grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));align-items:start}
+.formc{margin-top:12px;border-color:var(--navy)}
+.rowc{margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.chips.sm{gap:6px}.chips.sm button{padding:4px 11px}
+.tblc{padding:4px 14px}
+.otab td{vertical-align:middle;padding-block:11px}
+.otab .pr{font-size:18px}
+.otab .kgp{display:block;font-size:12.5px;line-height:1.3}
+.otab .narrow{display:none}
+.otab .act{text-align:end}
+.otab tr:last-child td{border-bottom:0}
+.otab .off td{color:var(--mute)}
+.otab tr:has(+.whyr) td{border-bottom:0;padding-bottom:2px}
+.otab .whyr td{font-size:13px;color:var(--amber);padding-top:0}
+.dealbar{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;margin:0 0 12px;color:var(--amber)}
+.deal{border-top:4px solid #C96A00}
+.bell{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.bell b{background:#ffb35c;color:#2b1700;border-radius:999px;min-width:20px;text-align:center;font-size:13px;line-height:20px;padding-inline:5px}
+select.hbtn{width:auto;font-size:14px}select.hbtn option{color:#172B33;background:#fff}
+html[lang=ur] .guess::after{content:"مفروضہ"}
+html[lang=ur] body{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,sans-serif}
+@media(max-width:1100px) and (min-width:901px){.otab th.wide:nth-last-child(2),.otab td.wide:nth-last-child(2){display:none}}
+@media(max-width:600px){.otab .wide{display:none}.otab .narrow{display:block;font-size:12px}.tblc{padding:2px 8px}.otab th{font-size:12px}.otab td,.otab th{padding-inline:4px}.otab .pr{font-size:16px}.otab .btn.s{padding:6px 10px}.cat{grid-template-columns:minmax(0,1fr)}}
+header.top .wrap{gap:6px 12px}nav.main{gap:0}nav.main a{padding:10px 9px;font-size:14.5px;white-space:nowrap}
+#lang{padding-inline:8px;max-width:98px}
+@media(max-width:1200px){.menu-btn{display:inline-flex;margin-inline-start:auto}nav.main{display:none;width:100%;margin:0;padding-bottom:10px;order:9}header.top.open nav.main{display:flex}}
+@media(max-width:560px){header.top .wrap{gap:6px 8px;padding-block:6px}.roles a{padding:7px 9px}}
